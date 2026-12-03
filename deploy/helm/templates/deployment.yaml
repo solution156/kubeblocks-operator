@@ -174,10 +174,12 @@ spec:
             - name: RECOVER_VOLUME_EXPANSION_FAILURE
               value: "true"
             {{- end }}
+            {{- if .Values.dataProtection.enabled }}
             - name: DP_ENCRYPTION_KEY
               valueFrom:
                 secretKeyRef:
                   {{- include "dataprotection.encryptionKeySecretKeyRef" . | nindent 18 }}
+            {{- end }}
             - name: KUBE_PROVIDER
               value: {{ .Values.provider | quote }}
             - name: HOST_PORT_INCLUDE_RANGES

@@ -1,3 +1,4 @@
+{{- if .Values.dataProtection.enabled }}
 # azureblob is a storage provider for [Azure Blob Storage](https://azure.microsoft.com/en-us/products/storage/blobs).
 apiVersion: dataprotection.kubeblocks.io/v1alpha1
 kind: StorageProvider
@@ -48,3 +49,4 @@ spec:
     credentialFields:
       - accountName
       - accountKey
+{{- end }}
