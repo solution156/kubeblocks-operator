@@ -50,7 +50,7 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       initContainers: # only download tools image to local
         - name: tools
-          image: "{{ .Values.image.registry | default "docker.io" }}/{{ .Values.image.tools.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          image: "{{ include "kubeblocks.toolsImageRef" (dict "root" . "fallback" .Chart.AppVersion) }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           resources:
             limits:
@@ -111,7 +111,7 @@ spec:
             - name: KUBEBLOCKS_IMAGE_PULL_SECRETS
               value: {{ .Values.dataProtection.image.imagePullSecrets | toJson | quote }}
             - name: KUBEBLOCKS_TOOLS_IMAGE
-              value: "{{ .Values.image.registry | default "docker.io" }}/{{ .Values.image.tools.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+              value: "{{ include "kubeblocks.toolsImageRef" (dict "root" . "fallback" .Chart.AppVersion) }}"
             - name: KUBEBLOCKS_SERVICEACCOUNT_NAME
               value: {{ include "kubeblocks.serviceAccountName" . }}
             {{- if .Capabilities.APIVersions.Has "snapshot.storage.k8s.io/v1" }}

@@ -237,3 +237,23 @@ Define the replica count for kubeblocks.
 {{- define "kubeblocks.i18nResourcesName" -}}
 {{ include "kubeblocks.fullname" . }}-i18n-resources
 {{- end }}
+
+{{/* Optional independent immutable refs; preserve old shared-tag defaults. */}}
+{{- define "kubeblocks.operatorImageRef" -}}
+{{- if .Values.image.operatorRef -}}
+{{- if not (regexMatch `^[a-z0-9][a-z0-9.:-]*/[a-z0-9][a-z0-9._/-]*@sha256:[a-f0-9]{64}$` .Values.image.operatorRef) -}}{{- fail "image.operatorRef must be a fully qualified sha256 digest reference" -}}{{- end -}}
+{{- .Values.image.operatorRef -}}
+{{- else -}}
+{{- printf "%s/%s:%s" (.Values.image.registry | default "docker.io") .Values.image.repository (.Values.image.tag | default .Chart.AppVersion) -}}
+{{- end -}}
+{{- end -}}
+
+{{- define "kubeblocks.toolsImageRef" -}}
+{{- $root := .root -}}
+{{- if $root.Values.image.tools.ref -}}
+{{- if not (regexMatch `^[a-z0-9][a-z0-9.:-]*/[a-z0-9][a-z0-9._/-]*@sha256:[a-f0-9]{64}$` $root.Values.image.tools.ref) -}}{{- fail "image.tools.ref must be a fully qualified sha256 digest reference" -}}{{- end -}}
+{{- $root.Values.image.tools.ref -}}
+{{- else -}}
+{{- printf "%s/%s:%s" ($root.Values.image.registry | default "docker.io") $root.Values.image.tools.repository ($root.Values.image.tag | default .fallback) -}}
+{{- end -}}
+{{- end -}}

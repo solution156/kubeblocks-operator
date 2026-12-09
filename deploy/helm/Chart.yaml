@@ -23,4 +23,4 @@ name: kubeblocks
 sources:
 - https://github.com/apecloud/kubeblocks/
 type: application
-version: 1.0.2
+version: 1.0.3-dbaas.1

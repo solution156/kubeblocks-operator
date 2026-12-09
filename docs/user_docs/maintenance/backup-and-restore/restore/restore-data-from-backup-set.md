@@ -58,8 +58,6 @@ KubeBlocks supports restoring clusters from backups with the following instructi
      metadata:
        name: myrestore
        namespace: default
-       annotations:
-         kubeblocks.io/restore-from-backup: '{"mysql":{"name":"mybackup","namespace":"default","connectionPassword": "Bw1cR15mzfldc9hzGuK4m1BZQOzha6aBb1i9nlvoBdoE9to4"}}'
      spec:
        clusterDefinitionRef: apecloud-mysql
        clusterVersionRef: ac-mysql-8.0.30

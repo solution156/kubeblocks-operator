@@ -28,7 +28,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: post-install-job
-          image: "{{ .Values.image.registry | default "docker.io" }}/{{ .Values.image.tools.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          image: "{{ include "kubeblocks.toolsImageRef" (dict "root" . "fallback" .Chart.AppVersion) }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command:
             - sh

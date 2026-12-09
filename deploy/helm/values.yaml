@@ -18,8 +18,12 @@ image:
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
   imagePullSecrets: []
+  # Optional fully-qualified digest reference; empty preserves registry/repository/tag.
+  operatorRef: ""
   tools:
     repository: apecloud/kubeblocks-tools
+    # Optional independently pinned digest reference.
+    ref: ""
 
 ## @param replicaCount
 ##

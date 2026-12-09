@@ -28,7 +28,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: pre-upgrade-job
-          image: "{{ .Values.image.registry | default "docker.io" }}/{{ .Values.image.tools.repository }}:{{ .Values.image.tag | default .Chart.Version }}"
+          image: "{{ include "kubeblocks.toolsImageRef" (dict "root" . "fallback" .Chart.AppVersion) }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command:
             - sh
